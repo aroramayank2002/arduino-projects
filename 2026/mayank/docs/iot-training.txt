@@ -1,0 +1,51 @@
+IOT TRAINING: D1 MINI TO A FULL SMART LIGHT WITH OTA
+====================================================
+Hardware: D1 Mini (ESP8266) + HC-05 Bluetooth module. The built-in LED is the bulb (see d1-mini-hc05-light-circuit.txt).
+
+Basics (Skip these)
+- Blink the built-in LED
+- Print chip info and reset reason on the serial monitor
+- Toggle an LED with a debounced button
+- Detect short press, double click and long press on one button
+- Dim an LED with PWM and smooth fades
+
+Persistence
+- Save and restore the light state after a power cut
+- Add a power-on behaviour setting (on / off / last state)
+- Factory reset by switching power on and off 5 times
+
+WiFi
+- Connect to WiFi with automatic reconnect
+- Control the light from a local web page
+- Push live state to the browser over WebSocket
+- Reach the light by name with mDNS
+- Run on/off schedules and a sunrise fade using NTP time
+
+Provisioning
+- Set WiFi credentials through a captive portal (WiFiManager)
+- Build your own captive portal
+
+MQTT and Home Assistant
+- Control the light over MQTT
+- Auto-add the light to Home Assistant with MQTT discovery
+- Report RSSI, uptime and firmware version to Home Assistant
+- Sync several lights with a group topic
+
+Remote firmware updates (OTA)
+- Update firmware over WiFi from the IDE (ArduinoOTA)
+- Upload firmware from a browser page
+- Pull new firmware from a server on a version check
+- Trigger and report updates through MQTT / Home Assistant
+- Secure OTA with HTTPS and signed firmware
+- Roll back automatically after a bad update
+- Build and publish firmware releases from CI
+
+Bluetooth (HC-05)
+- Wire the HC-05 and talk to it with AT commands
+- Control the bulb from a phone over Bluetooth
+- Set up WiFi from a phone over Bluetooth, like commercial bulbs
+- Secure Bluetooth with a PIN and a pairing window
+
+Capstone
+- Build one production-grade smart light firmware with all of the above
+- Compare it with ESPHome / Tasmota on the same hardware

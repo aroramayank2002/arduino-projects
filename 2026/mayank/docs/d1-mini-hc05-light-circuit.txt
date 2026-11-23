@@ -1,0 +1,37 @@
+SMART BULB: D1 MINI + HC-05 - CIRCUIT DIAGRAM
+=============================================
+Board:     Wemos D1 Mini (ESP8266, WiFi)
+Bluetooth: HC-05 module (Classic Bluetooth, serial)
+Bulb:      the D1 Mini's built-in LED (D4 / GPIO2) - acts as one dimmable bulb
+Power:     USB cable into the D1 Mini
+
+
+CIRCUIT
+-------
+
+          USB 5V
+            │
+   ┌────────┴───────────────┐                  ┌───────────────┐
+   │        D1 MINI         │                  │     HC-05     │
+   │       (ESP8266)        │                  │               │
+   │                    5V  ├──────────────────┤ VCC           │
+   │                   GND  ├──────────────────┤ GND           │
+   │                        │                  │               │
+   │  D7 / GPIO13  (BT RX)  │◄─────────────────┤ TXD           │
+   │  D6 / GPIO12  (BT TX)  ├─────────────────►│ RXD           │
+   │                        │                  │               │
+   │  D4 / GPIO2  [built-in │                  │ STATE  (n/c)  │
+   │              LED=bulb] │                  │ EN/KEY (n/c)  │
+   └────────────────────────┘                  └───────────────┘
+
+
+NOTES
+-----
+- Bulb: built-in LED is active LOW (analogWrite(2, 1023 - brightness)). Dimmable with PWM.
+- HC-05 TXD/RXD are 3.3V logic, so they connect directly to the ESP8266 (no divider).
+- Code: EspSoftwareSerial, RX = GPIO13, TX = GPIO12, 9600 baud (HC-05 default).
+  Hardware RX/TX stay free for USB flashing and Serial debug.
+- One-time AT setup (hold the HC-05 button at power-on): AT+NAME=Bulb-XXXX, AT+PSWD="<PIN>".
+- Phone: Android with a Bluetooth serial app. iPhones can't use HC-05 (use an HM-10 instead,
+  same wiring).
+- Like a real bulb there's no button: power-cycle 5 times quickly to factory reset.
