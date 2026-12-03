@@ -20,6 +20,9 @@
 //                 1N4148 across the relay coil, band (cathode) on the 5V side
 //                 (BC337 legs, flat side facing you: C B E)
 //   Power:        pin 8 -> 5V, pin 4 -> GND
+//   Capacitors:   100nF ceramic ("104") across pin 8 and pin 4, as close to the chip as possible
+//                 (decoupling: keeps the ATtiny's supply steady when the relay switches)
+//                 220uF electrolytic across 5V and GND near the relay, long leg (+) to 5V
 //
 // Pin 6 is also an ISP line (MISO), so the relay may click while uploading.
 // Keep any mains load disconnected while programming.

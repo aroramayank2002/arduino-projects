@@ -14,6 +14,9 @@
 //   Relay:        Songle SRD-05VDC-SL-C, coil = the two pins either side of COM (~70 ohm)
 //   LED:          pin 5 (PB0) -> 220 ohm resistor -> LED (+) ; LED (-) -> GND
 //   Power:        pin 8 -> 5V, pin 4 -> GND
+//   Capacitors:   100nF ceramic ("104") across pin 8 and pin 4, as close to the chip as possible
+//                 (decoupling: keeps the ATtiny's supply steady when the relay switches)
+//                 220uF electrolytic across 5V and GND near the relay, long leg (+) to 5V
 //
 // Pin 6 is also an ISP line (MISO), so the relay may click while uploading.
 // Keep COM / NO / NC disconnected from 230V while testing.

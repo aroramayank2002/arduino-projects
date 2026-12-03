@@ -13,6 +13,9 @@
 //           BC337 emitter -> GND, collector -> relay coil -> 5V
 //           1N4148 across the relay coil, band (cathode) on the 5V side
 //   Power:  pin 8 -> 5V, pin 4 -> GND
+//   Capacitors: 100nF ceramic ("104") across pin 8 and pin 4, as close to the chip as possible
+//               (decoupling: keeps the ATtiny's supply steady when the relay switches)
+//               220uF electrolytic across 5V and GND near the relay, long leg (+) to 5V
 //
 // The PIR's OUT is only 3.3 V when HIGH, which is too close to the ATtiny's
 // digital HIGH threshold at 5 V (about 3.0 V). So it is read as analog instead:
