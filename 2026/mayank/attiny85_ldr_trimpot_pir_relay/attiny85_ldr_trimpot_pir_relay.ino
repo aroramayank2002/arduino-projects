@@ -1,6 +1,12 @@
 // board: ATtiny25/45/85 (attiny by David A. Mellis)
 // Tools: Processor ATtiny85, Clock Internal 8 MHz, Programmer "Arduino as ISP"
 //
+// Programming guide (Arduino Uno as ISP):
+//   https://www.instructables.com/How-to-Program-an-Attiny85-From-an-Arduino-Uno/
+// Note: burning the bootloader from the Arduino IDE failed ("programmer is not responding"),
+// so ArduinoISP, Burn Bootloader and the uploads were done with Claude Code (arduino-cli):
+//   arduino-cli burn-bootloader -b attiny:avr:ATtinyX5:cpu=attiny85,clock=internal8 -P arduinoasisp -p <port>
+//
 // Night light with motion: the relay (lamp) turns on only when it is dark enough
 // AND the PIR sees motion, and stays on for LAMP_ON_TIME after the last motion.
 // The trimpot sets how dark "evening" is. Logic follows the night-sensor

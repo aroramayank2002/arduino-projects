@@ -1,6 +1,12 @@
 // board: ATtiny25/45/85 (attiny by David A. Mellis)
 // Tools: Processor ATtiny85, Clock Internal 8 MHz, Programmer "Arduino as ISP"
 //
+// Programming guide (Arduino Uno as ISP):
+//   https://www.instructables.com/How-to-Program-an-Attiny85-From-an-Arduino-Uno/
+// Note: burning the bootloader from the Arduino IDE failed ("programmer is not responding"),
+// so ArduinoISP, Burn Bootloader and the uploads were done with Claude Code (arduino-cli):
+//   arduino-cli burn-bootloader -b attiny:avr:ATtinyX5:cpu=attiny85,clock=internal8 -P arduinoasisp -p <port>
+//
 // Turns the LED and the relay on when the LDR's resistance is higher than the
 // trimpot setting (i.e. when it gets darker than the level set with the trimpot).
 // Same as attiny85_ldr_trimpot_led, plus a 5V relay on a free pin.
