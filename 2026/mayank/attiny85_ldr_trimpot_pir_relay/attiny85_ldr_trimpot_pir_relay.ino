@@ -23,6 +23,7 @@
 //   LED:          pin 5 (PB0) -> 220 ohm resistor -> LED (+) ; LED (-) -> GND
 //                 on = dark enough, blinks while motion is seen (handy when setting the trimpot)
 //                 when day/night changes: 2 blinks = just went dark, 1 blink = just went bright
+//                 (see attiny85_ldr_trimpot_pir_relay_led_states.png)
 //   Relay driver: pin 6 (PB1) -> 1k resistor -> BC337 base
 //                 BC337 base -> 10k resistor -> GND
 //                 BC337 emitter -> GND, collector -> relay coil -> 5V
