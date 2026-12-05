@@ -1,0 +1,38 @@
+ATtiny85 night light - follow-up notes (perfboard / zero PCB build)
+==================================================================
+
+Board: 18 x 24 perfboard, layout in
+  attiny85_ldr_trimpot_pir_relay/attiny85_ldr_trimpot_pir_relay_perfboard_photo_layout.png
+Programmed in-circuit through the on-board header with an Uno as ISP (works: signature 1E 93 0B).
+Powered from the Uno's 5V during testing; HLK-PM01 and 230V terminals not connected.
+
+Open issues
+-----------
+1. The code for LDR and LED on the PCB was not perfect.
+   - Sketch: attiny85_ldr_led_dimmer (auto-ranging + smoothing added during testing).
+   - Seen: LED blinked/pulsed instead of fading. Likely cause: LED light reaching the LDR
+     (feedback loop). Smoothing (SMOOTHING = 4) was added but not confirmed as a fix.
+   - To check: shade the LDR from the LED, try SMOOTHING = 5, confirm a steady fade.
+
+2. The code for the trimpot on the PCB did not work at all and should be tested thoroughly.
+   - Sketch: attiny85_trimpot_led_dimmer (worked on the breadboard).
+   - To check:
+     a. RV1 wiring: screw-end leg -> GND, middle leg (wiper) -> socket pin 3, other leg -> 5V.
+     b. Measure pin 3 to GND while turning: it should move between 0 V and 5 V
+        (multiturn: ~25 turns end to end; at the ends the screw slips).
+     c. Solder joints / bridges around RV1 and socket pin 3.
+     d. Only then re-test the sketch.
+
+Remaining steps (one part at a time, as on the breadboard)
+----------------------------------------------------------
+3. LDR + trimpot together: attiny85_ldr_trimpot_led (uploaded, not yet confirmed).
+4. Relay driver (R2 1k, R3 10k, Q1 BC337, D2, relay): attiny85_relay_test.
+5. PIR (R5 1k fitted, J3 header): attiny85_pir_relay.
+6. Add C1 100nF and R4 10k RESET pull-up, then the full sketch attiny85_ldr_trimpot_pir_relay.
+
+Before 230V
+-----------
+- HLK-PM01 overhangs the board edge; secure it and wire -Vo/+Vo to C2.
+- Clear a 6 mm isolation gap between 230V and 5V copper (remove unused pads / cut a slot).
+- T1A slow-blow fuse in the live feed, mains-rated wire, closed box, strain relief.
+- Never connect the programming header while 230V is connected.

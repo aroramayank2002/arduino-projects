@@ -6,6 +6,7 @@
 // Note: burning the bootloader from the Arduino IDE failed ("programmer is not responding"),
 // so ArduinoISP, Burn Bootloader and the uploads were done with Claude Code (arduino-cli):
 //   arduino-cli burn-bootloader -b attiny:avr:ATtinyX5:cpu=attiny85,clock=internal8 -P arduinoasisp -p <port>
+// Follow-up notes from the perfboard build (open issues, next steps): ../follow-up.txt
 //
 // Night light with motion: the relay (lamp) turns on only when it is dark enough
 // AND the PIR sees motion, and stays on for LAMP_ON_TIME after the last motion.
@@ -19,7 +20,8 @@
 //     (darker = HIGHER reading); on the PCB it is on the 5V side (darker = LOWER).
 //   - Same on both: LDR pin 2, trimpot pin 3, PIR pin 7.
 //
-// Wiring (ATtiny85 physical pins), see attiny85_ldr_trimpot_pir_relay_parts.png:
+// Wiring (ATtiny85 physical pins), see attiny85_ldr_trimpot_pir_relay_parts.png
+// (18 x 24 perfboard build with HLK-PM01 and 230V terminals: attiny85_ldr_trimpot_pir_relay_perfboard.png):
 //   LDR divider:  5V -> 10k resistor -> pin 2 (PB3 / A3) -> LDR -> GND
 //                 (LDR on the GND side: darker = higher reading)
 //   Trimpot:      leg nearest the screw -> GND, other outer leg -> 5V,

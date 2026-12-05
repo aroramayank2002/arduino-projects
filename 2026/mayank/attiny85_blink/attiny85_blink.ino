@@ -6,6 +6,7 @@
 // Note: burning the bootloader from the Arduino IDE failed ("programmer is not responding"),
 // so ArduinoISP, Burn Bootloader and the uploads were done with Claude Code (arduino-cli):
 //   arduino-cli burn-bootloader -b attiny:avr:ATtinyX5:cpu=attiny85,clock=internal8 -P arduinoasisp -p <port>
+// Follow-up notes from the perfboard build (open issues, next steps): ../follow-up.txt
 // Upload through an Uno running ArduinoISP (10 uF+ capacitor on Uno RESET -> GND).
 //
 // Wiring:

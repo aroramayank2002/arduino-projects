@@ -6,6 +6,7 @@
 // Note: burning the bootloader from the Arduino IDE failed ("programmer is not responding"),
 // so ArduinoISP, Burn Bootloader and the uploads were done with Claude Code (arduino-cli):
 //   arduino-cli burn-bootloader -b attiny:avr:ATtinyX5:cpu=attiny85,clock=internal8 -P arduinoasisp -p <port>
+// Follow-up notes from the perfboard build (open issues, next steps): ../follow-up.txt
 //
 // Relay test: switches a bare 5V relay ON for 2 s, OFF for 2 s, forever.
 // The LED shows the same state, so you can see what the relay should be doing.
